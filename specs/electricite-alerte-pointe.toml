@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Exemple « seuil » : prévenir si la consommation électrique risque de dépasser une limite.
+name = "alerte-pointe"
+question = "Faut-il déclencher l'alerte de pointe pour les prochaines 24 heures ?"
+series_sql = "SELECT toStartOfHour(ts) AS t, avg(value) AS v FROM aot.raw WHERE series = 'fr_load' GROUP BY t ORDER BY t"
+horizon = 24
+unit = "MW"
+kind = "threshold"
+threshold = 70000
+above = true
+level = 0.9
+action = "déclencher l'alerte de pointe"
+no_action = "ne pas déclencher l'alerte de pointe"

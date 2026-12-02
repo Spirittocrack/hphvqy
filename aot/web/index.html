@@ -1,0 +1,173 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décider avant l'heure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="pixels.js" defer></script>
+<script src="app.js" defer></script>
+<script src="ronron.js" defer></script>
+<script src="talk.js" defer></script>
+<script src="why.js" defer></script>
+<script src="figures.js" defer></script>
+<script src="data.js" defer></script>
+<script src="share.js" defer></script>
+<script src="project.js" defer></script>
+<script src="en.js" defer></script>
+</head>
+<body data-state="attente" data-vue="decider" data-style="sobre">
+<aside>
+  <div id="tete">
+    <button type="button" id="p-nom" aria-haspopup="dialog"><span id="p-texte"></span><svg viewBox="0 0 5 3" aria-hidden="true"><path d="M0 0h5v1h-5zM1 1h3v1h-3zM2 2h1v1h-1z"/></svg></button>
+    <button type="button" id="habiller" aria-label="Habiller le projet" title="Habiller le projet"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M4 0h3v1h-3zM1 1h2v1h-2zM4 1h3v1h-3zM8 1h2v1h-2zM1 2h9v1h-9zM2 3h2v1h-2zM7 3h2v1h-2zM0 4h3v1h-3zM8 4h3v1h-3zM0 5h3v1h-3zM8 5h3v1h-3zM0 6h3v1h-3zM8 6h3v1h-3zM2 7h2v1h-2zM7 7h2v1h-2zM1 8h9v1h-9zM1 9h2v1h-2zM4 9h3v1h-3zM8 9h2v1h-2zM4 10h3v1h-3z"/></svg></button>
+  </div>
+  <div id="onglets" role="tablist" aria-label="Parties de la page">
+    <button type="button" role="tab" data-vue="decider" aria-selected="true">Décider</button>
+    <button type="button" role="tab" data-vue="pourquoi" aria-selected="false">Pourquoi</button>
+    <button type="button" role="tab" data-vue="memo" aria-selected="false">Chiffres</button>
+  </div>
+  <ul id="liste" aria-label="Décisions"></ul>
+  <button type="button" id="ajouter">Ajouter des données</button>
+  <input type="file" id="fichier" accept=".csv,.tsv,.txt,.parquet,.json,.jsonl,.xlsx,.gz" hidden>
+</aside>
+
+<div id="scene">
+<canvas id="champ" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1 id="question"></h1>
+    <p id="exemple" hidden>Exemple inventé</p>
+  </header>
+
+  <p id="decision"><strong id="chiffre"></strong><span id="precision"><s id="ancien" hidden></s><b></b><span></span></span></p>
+
+  <p id="borne" aria-hidden="true" hidden></p>
+  <div id="haut" class="compte"><b></b><span></span></div>
+  <div id="bas" class="compte"><b></b><span></span></div>
+  <p id="temps" aria-hidden="true"></p>
+  <p id="echelle" aria-hidden="true">Au total : 1 carré = 1 futur</p>
+
+  <label id="limite-label" for="limite"></label>
+  <input id="limite" type="range">
+
+  <footer>
+    <svg id="coche" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="m16 27 7 7 14-16"/></svg>
+    <div id="phrases" aria-live="polite">
+      <p id="phrase1"></p>
+      <p id="phrase2"></p>
+      <p id="phrase3"></p>
+      <button type="button" class="lien" id="retour">Revenir à la proposition</button>
+    </div>
+    <div id="gestes">
+      <button type="button" class="capsule" id="non">Refuser</button>
+      <button type="button" class="capsule plein" id="oui">Accepter</button>
+      <p>L'agent ne peut pas valider à ta place. <button type="button" class="lien" id="trace">Voir ses étapes</button></p>
+    </div>
+    <button type="button" class="capsule" id="suite" hidden>Décision suivante</button>
+  </footer>
+</main>
+</div>
+
+<section id="vide" aria-labelledby="v-titre">
+  <h1 id="v-titre">Donne-moi des données</h1>
+</section>
+
+<section id="raisons" aria-label="Pourquoi ce résultat" hidden>
+  <h1 id="quoi"></h1>
+  <a id="langfuse" class="lien" target="_blank" rel="noopener" hidden>Tout est aussi dans Langfuse</a>
+  <ol id="etapes" aria-live="polite"></ol>
+  <div id="preuve"></div>
+</section>
+
+<section id="memo" aria-label="Chiffres" hidden>
+  <div id="partage" hidden>
+    <h1 id="partage-titre"></h1>
+    <div id="partage-suite">
+      <label id="combien"><span>On en a</span> <strong id="a-partager"></strong><input type="range" id="total" aria-label="Le total à partager"></label>
+      <svg id="tours" aria-hidden="true"></svg>
+      <ul id="lieux"></ul>
+      <p><span id="chance"></span> <button type="button" class="lien" id="comme-propose">Revenir à la proposition</button></p>
+    </div>
+  </div>
+  <div id="chiffres">
+    <h1 id="trois-titre"></h1>
+    <svg id="piles" role="img"></svg>
+    <div id="trois"></div>
+    <p id="carre-vaut"></p>
+    <div id="detail"><table id="lignes"></table>
+      <div><h2>Nos décisions</h2><ul id="decidees"></ul><button type="button" class="capsule plein" id="telecharge">Télécharger les chiffres</button></div></div>
+  </div>
+  <ul id="lecons" aria-live="polite"></ul>
+  <div id="histoires"></div>
+  <ul id="rejoues"></ul>
+</section>
+
+<form id="parler">
+  <button type="button" id="chat" aria-label="Ronron"><canvas id="ronron"></canvas></button>
+  <div id="bulle" aria-live="polite"><p id="demande"></p><p id="dit"></p></div>
+  <div id="idees"></div>
+  <div id="saisie">
+    <label for="phrase">Parler à Ronron</label>
+    <textarea id="phrase" rows="1" maxlength="2000" autocomplete="off" placeholder="Dis ce que l'équipe sait, ou pose une question"></textarea>
+    <button type="submit" id="envoi-phrase">Envoyer</button>
+  </div>
+</form>
+
+<dialog class="feuille" id="donnees" aria-labelledby="d-titre">
+  <h2 id="d-titre" tabindex="-1" autofocus>Donne-moi des données</h2>
+  <div id="portes">
+    <section><h3>Un fichier</h3><button type="button" class="capsule plein" id="choisir">Choisir</button><p>Excel, csv, json ou parquet, avec au moins 30 lignes. Tu peux aussi le glisser sur la page.</p></section>
+    <section><h3>Un tableau copié</h3><textarea id="colle" rows="4" aria-label="Colle ton tableau ici" placeholder="Copie les cellules dans Excel, puis colle ici. Une requête ClickHouse marche aussi."></textarea></section>
+    <section id="telephone" hidden><h3>Le téléphone d'un autre</h3><div id="d-qr"></div><p>Il scanne, il envoie. Le fichier arrive ici.</p></section>
+  </div>
+  <ul id="arrives"></ul>
+  <button type="button" class="capsule" id="d-ferme">Fermer</button>
+</dialog>
+
+<dialog class="feuille" id="projet" aria-labelledby="p-t">
+  <h2 id="p-t" tabindex="-1" autofocus>Habiller le projet</h2>
+  <label class="champ">Nom du projet <input id="p-titre" maxlength="40" autocomplete="off"></label>
+  <div class="rang"><span>Couleur</span><div id="p-couleurs"></div><input type="color" id="p-libre" aria-label="Une autre couleur"></div>
+  <div class="rang"><span>Le chat</span><div id="p-chats"></div></div>
+  <div class="rang"><span>Style</span><div id="p-styles"><button type="button" class="capsule" value="sobre">Sobre</button><button type="button" class="capsule" value="graphique">Graphique</button></div></div>
+  <div class="rang fin"><button type="button" class="capsule" id="p-annule">Annuler</button><button type="button" class="capsule plein" id="p-garde">Garder</button></div>
+</dialog>
+
+<dialog class="feuille" id="projets" aria-labelledby="ps-titre">
+  <h2 id="ps-titre" tabindex="-1" autofocus>Tes projets</h2>
+  <ul id="ps-liste"></ul>
+  <div class="rang fin"><button type="button" class="capsule" id="ps-ferme">Fermer</button><button type="button" class="capsule plein" id="ps-neuf">Nouveau projet</button></div>
+</dialog>
+
+<p id="depot" hidden>Dépose ton fichier ici</p>
+
+<dialog class="feuille" id="feuille" aria-labelledby="titre">
+  <form id="cle" novalidate>
+    <div>
+      <h2 id="titre" tabindex="-1" autofocus></h2>
+      <h3 id="avant-titre"></h3>
+      <ul id="avant"></ul>
+      <label class="champ">Ton nom <input id="nom" name="operator" maxlength="60" autocomplete="name"></label>
+      <label class="champ" id="pourquoi">Pourquoi ? <input id="raison" name="reason" maxlength="500" autocomplete="off" placeholder="Facultatif"></label>
+      <p id="consigne"></p>
+      <label id="facon">Façon d'accepter <select id="maniere"></select></label>
+    </div>
+    <div>
+      <button type="button" id="appui" aria-label="Reste appuyé pour accepter"><span id="carres" aria-hidden="true"></span><span id="pixels" aria-hidden="true"></span><b id="reste"></b></button>
+      <a id="qr" hidden></a>
+      <div id="cases">
+        <input id="code" name="code" inputmode="numeric" maxlength="7" autocomplete="one-time-code" aria-label="Code à 6 chiffres" aria-describedby="erreur">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p id="erreur" role="alert"></p>
+      <button type="submit" class="capsule plein" id="envoyer"></button>
+      <button type="button" class="capsule" id="annuler">Annuler</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
